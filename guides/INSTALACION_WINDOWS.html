@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="tools/generar_ayuda.py (desde INSTALACION_WINDOWS.md)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>DBeaver Export — Instalación manual en Windows</title>
+<style>
+:root {
+  --bg: #F5F7FB; --surface: #FFFFFF; --text: #1E2433; --muted: #5A6273; --line: #DDE2E9;
+  --accent: #3B6FD8; --brand: #2B3453; --code-bg: #F1F4F9; --code-text: #22304A;
+  --shadow: 0 1px 2px rgba(20,30,60,.06), 0 6px 20px rgba(20,30,60,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151C; --surface: #1A1F2A; --text: #E4E8F0; --muted: #A3ABBA; --line: #2C3443;
+    --accent: #7FA6F5; --brand: #C9D4F2; --code-bg: #0F131A; --code-text: #D6DEEE;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Ubuntu, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.top { background: var(--brand); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { .top { background: #232B3D; } }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; gap: 14px; align-items: center; }
+.logo { flex: none; }
+.top h1 { margin: 0; font-size: 1.45rem; line-height: 1.25; font-weight: 650; }
+.top p { margin: 2px 0 0; opacity: .8; font-size: .92rem; }
+.layout { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; display: grid;
+  grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+nav { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); max-height: calc(100vh - 32px); overflow: auto; }
+nav b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 8px; }
+nav a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .93rem; line-height: 1.35; }
+nav a:hover { background: var(--code-bg); }
+nav a.on { background: var(--code-bg); color: var(--accent); font-weight: 600; }
+main { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 8px 40px 32px; box-shadow: var(--shadow); max-width: 860px; }
+h2 { font-size: 1.35rem; margin: 2.1em 0 .6em; padding-top: .2em; border-top: 1px solid var(--line); }
+main > h2:first-child { border-top: 0; margin-top: 1.1em; }
+h3 { font-size: 1.08rem; margin: 1.6em 0 .4em; }
+p, li { max-width: 72ch; }
+ol, ul { padding-left: 1.4em; }
+li { margin: .35em 0; }
+li > ol, li > ul { margin: .3em 0; }
+code { font: .88em/1.4 Consolas, "Cascadia Mono", "Ubuntu Mono", Menlo, monospace; background: var(--code-bg);
+  color: var(--code-text); padding: .12em .38em; border-radius: 5px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.code { position: relative; margin: 1em 0; }
+.code pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; overflow: auto; }
+.code pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-height: 1.55; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 600 .78rem/1 inherit; padding: 6px 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.tbl { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 650; }
+tr:last-child td { border-bottom: 0; }
+footer { color: var(--muted); font-size: .85rem; margin-top: 2.4em; padding-top: 1em; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 48px; gap: 16px; }
+  main { max-width: none; min-width: 0; }
+  nav { position: static; max-height: none; }
+  main { padding: 4px 18px 24px; }
+  .top-in { padding: 18px 16px; }
+}
+@media print {
+  body { background: #FFFFFF; color: #000000; } nav, .copy { display: none; }
+  .layout { display: block; padding: 0; } main { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .top { background: none; color: #000000; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity=".14"/><rect x="7" y="8" width="18" height="16" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2"/><rect x="7" y="8" width="18" height="5" rx="2.5" fill="#FFFFFF"/><line x1="13.5" y1="13" x2="13.5" y2="24" stroke="#FFFFFF" stroke-width="1.6"/><line x1="7" y1="18.5" x2="25" y2="18.5" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+<div><h1>DBeaver Export — Instalación manual en Windows</h1><p>DBeaver Export · Guía de instalación · Windows · funciona sin conexión</p></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Contenido"><b>Contenido</b>
+<a href="#espanol">Español</a>
+<a href="#english">English</a>
+<a href="#francais">Français</a>
+<a href="#portugues">Português</a>
+<a href="#polski">Polski</a>
+<a href="#rutas-paths-chemins-caminhos-sciezki">Rutas / Paths / Chemins / Caminhos / Ścieżki</a>
+<a href="#dbeaver-export-data-output">DBeaver — Export data → Output</a>
+</nav>
+<main>
+<h2 id="espanol">Español</h2>
+<p>Si el equipo no permite abrir el instalador automático, podés configurar los archivos manualmente. No hace falta habilitar PowerShell, cambiar políticas de seguridad ni ejecutar como administrador. Si tu empresa tampoco permite Python o archivos BAT, pedí ayuda a soporte: este procedimiento respeta esas reglas.</p>
+<ol><li>Descargá el paquete completo de una fuente confiable y extraé el ZIP.</li><li>Verificá que tengas Python 3 autorizado por tu empresa. Buscá <code>python.exe</code> desde el Explorador de archivos o pedí su ubicación a soporte.</li><li>En el Explorador, pegá <code>%LOCALAPPDATA%</code> en la barra de direcciones. Creá <code>DBeaverExport</code>, y dentro <code>Scripts</code> y <code>Exports</code>. Si ya existen archivos en <code>Scripts</code>, conservá una copia y usá otra carpeta vacía dentro de <code>DBeaverExport</code> (por ejemplo <code>ScriptsNuevo</code>) para evitar sobrescribir tu instalación.</li><li>Copiá a <code>Scripts</code> el archivo <code>fmt_dbeaver.bat</code>, el formateador <code>formatear_html_dbeaver_v7.py</code> y la carpeta <strong>completa</strong> <code>report</code>. Si el paquete incluye una carpeta <code>static</code>, copiala completa también. Conservá la estructura de carpetas. No necesitás ejecutar el archivo <code>.ps1</code>.</li><li>Hacé clic derecho sobre la copia de <code>fmt_dbeaver.bat</code> y elegí <strong>Editar</strong> (Bloc de notas). Ajustá solamente las tres líneas de rutas indicadas abajo. Usá las ubicaciones reales de tu equipo; no pegues los ejemplos sin adaptarlos. Guardá como <code>.bat</code>, sin agregar <code>.txt</code>.</li><li>Configurá DBeaver con los valores del bloque común de esta guía. Exportá un archivo HTML de prueba. Se abrirá el reporte en el navegador. Para CSV/XLSX se abre la carpeta. Si no funciona, compartí <code>fmt_dbeaver.log</code>, creado dentro de <code>Scripts</code>, con soporte. Revisá su contenido antes de compartirlo.</li></ol>
+<h2 id="english">English</h2>
+<p>If security rules block the automatic installer, use this manual procedure. Do not change security settings or run as administrator. If Python or BAT files are also blocked, contact your company support team.</p>
+<ol><li>Download the complete package from a trusted source and extract the ZIP.</li><li>Locate your company-approved Python 3 executable (<code>python.exe</code>). Ask support if needed.</li><li>Open <code>%LOCALAPPDATA%</code> in File Explorer. Create <code>DBeaverExport\Scripts</code> and <code>DBeaverExport\Exports</code>. If Scripts already contains files, keep a backup and use a new empty folder, such as <code>DBeaverExport\ScriptsNew</code>.</li><li>Copy <code>fmt_dbeaver.bat</code>, <code>formatear_html_dbeaver_v7.py</code>, the entire <code>report</code> folder and, if included, the entire <code>static</code> folder to Scripts. Keep their structure.</li><li>Right-click the copied BAT and choose Edit in Notepad. Adapt the three path settings below to your computer. Save as <code>.bat</code>, without a <code>.txt</code> extension.</li><li>Use the shared DBeaver settings below and test an HTML export. If needed, review <code>Scripts\fmt_dbeaver.log</code> and ask support for help.</li></ol>
+<h2 id="francais">Français</h2>
+<p>Si les règles de sécurité bloquent l’installation automatique, suivez cette procédure. Ne modifiez pas la sécurité et ne lancez rien en administrateur. Si Python ou les fichiers BAT sont interdits, contactez le support de votre entreprise.</p>
+<ol><li>Téléchargez le paquet complet depuis une source fiable et extrayez le ZIP.</li><li>Repérez le <code>python.exe</code> Python 3 autorisé par votre entreprise.</li><li>Dans l’Explorateur, ouvrez <code>%LOCALAPPDATA%</code> et créez <code>DBeaverExport\Scripts</code> et <code>DBeaverExport\Exports</code>. Si Scripts contient déjà des fichiers, conservez une sauvegarde et utilisez un nouveau dossier vide dans DBeaverExport.</li><li>Copiez <code>fmt_dbeaver.bat</code>, <code>formatear_html_dbeaver_v7.py</code>, le dossier <code>report</code> complet et, si présent, <code>static</code> complet dans Scripts, sans changer leur structure.</li><li>Modifiez la copie du BAT avec le Bloc-notes : adaptez les trois chemins ci-dessous. Enregistrez en <code>.bat</code>, sans extension <code>.txt</code>.</li><li>Utilisez les réglages DBeaver ci-dessous et testez un export HTML. En cas de problème, consultez <code>Scripts\fmt_dbeaver.log</code> avec votre support.</li></ol>
+<h2 id="portugues">Português</h2>
+<p>Se as regras de segurança bloquearem o instalador automático, siga este procedimento. Não altere a segurança nem execute como administrador. Se Python ou arquivos BAT também forem bloqueados, contate o suporte da sua empresa.</p>
+<ol><li>Baixe o pacote completo de uma fonte confiável e extraia o ZIP.</li><li>Localize o <code>python.exe</code> do Python 3 autorizado pela sua empresa.</li><li>No Explorador, abra <code>%LOCALAPPDATA%</code> e crie <code>DBeaverExport\Scripts</code> e <code>DBeaverExport\Exports</code>. Se Scripts já contiver arquivos, guarde uma cópia e use outra pasta vazia dentro de DBeaverExport.</li><li>Copie <code>fmt_dbeaver.bat</code>, <code>formatear_html_dbeaver_v7.py</code>, a pasta <code>report</code> completa e, se houver, a pasta <code>static</code> completa para Scripts, mantendo a estrutura.</li><li>Edite a cópia do BAT no Bloco de Notas: ajuste os três caminhos abaixo. Salve como <code>.bat</code>, sem extensão <code>.txt</code>.</li><li>Use os valores do DBeaver abaixo e teste uma exportação HTML. Se precisar, confira <code>Scripts\fmt_dbeaver.log</code> e peça ajuda ao suporte.</li></ol>
+<h2 id="polski">Polski</h2>
+<p>Jeżeli zabezpieczenia blokują automatyczny instalator, wykonaj instalację ręczną. Nie zmieniaj zabezpieczeń ani nie uruchamiaj jako administrator. Jeśli Python lub pliki BAT też są blokowane, skontaktuj się z pomocą techniczną firmy.</p>
+<ol><li>Pobierz cały pakiet z zaufanego źródła i rozpakuj ZIP.</li><li>Znajdź zatwierdzony przez firmę program Python 3 (<code>python.exe</code>).</li><li>W Eksploratorze otwórz <code>%LOCALAPPDATA%</code> i utwórz <code>DBeaverExport\Scripts</code> oraz <code>DBeaverExport\Exports</code>. Jeśli Scripts zawiera już pliki, zachowaj kopię i użyj nowego pustego folderu wewnątrz DBeaverExport.</li><li>Skopiuj do Scripts pliki <code>fmt_dbeaver.bat</code>, <code>formatear_html_dbeaver_v7.py</code>, cały folder <code>report</code> i cały folder <code>static</code>, jeśli jest w pakiecie. Zachowaj strukturę.</li><li>Otwórz kopię BAT w Notatniku i dostosuj trzy ścieżki poniżej. Zapisz plik z rozszerzeniem <code>.bat</code>, bez <code>.txt</code>.</li><li>Wprowadź poniższe ustawienia DBeaver i przetestuj eksport HTML. W razie problemów sprawdź <code>Scripts\fmt_dbeaver.log</code> i poproś pomoc techniczną o wsparcie.</li></ol>
+<h2 id="rutas-paths-chemins-caminhos-sciezki">Rutas / Paths / Chemins / Caminhos / Ścieżki</h2>
+<p>Ejemplo / Example / Exemple / Exemplo / Przykład — <strong>adaptar a tu PC</strong>:</p>
+<div class="code"><pre><code>set "PYEXE=C:\Program Files\Python314\python.exe"
+set "SCRIPT=%LOCALAPPDATA%\DBeaverExport\Scripts\formatear_html_dbeaver_v7.py"
+set "CARPETA=%LOCALAPPDATA%\DBeaverExport\Exports"</code></pre></div>
+<h2 id="dbeaver-export-data-output">DBeaver — Export data → Output</h2>
+<ul><li><strong>Format</strong>: HTML.</li><li><strong>Directory</strong>: la ruta completa / full path / chemin complet / caminho completo / pełna ścieżka de <code>DBeaverExport\Exports</code>.</li><li><strong>Execute process → Configure → Command</strong>: <code>cmd.exe /d /c fmt_dbeaver.bat ${file}</code></li><li><strong>Working Directory</strong>: la ruta completa / full path / chemin complet / caminho completo / pełna ścieżka de <code>DBeaverExport\Scripts</code>.</li><li><strong>Show exported file in system explorer</strong>: desmarcado / unchecked / décoché / desmarcado / odznaczone.</li></ul>
+<p>Si usaste otra carpeta, ajustá las rutas. / If you used a different folder, adjust the paths. / Adaptez les chemins si vous avez choisi un autre dossier. / Ajuste os caminhos se usou outra pasta. / Dostosuj ścieżki, jeśli użyto innego folderu.</p>
+<footer>Generado desde <code>docs/INSTALACION_WINDOWS.md</code>. Guía incluida en el paquete de DBeaver Export; no requiere internet.</footer>
+</main>
+</div>
+<script>
+(function () {
+  function copiar(texto, boton) {
+    function ok() { boton.textContent = "Copiado"; setTimeout(function () { boton.textContent = "Copiar"; }, 1400); }
+    function viejo() {
+      var t = document.createElement("textarea"); t.value = texto; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, viejo);
+    else viejo();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".code"), function (bloque) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copiar";
+    b.setAttribute("aria-label", "Copiar al portapapeles");
+    b.addEventListener("click", function () { copiar(bloque.querySelector("code").textContent, b); });
+    bloque.appendChild(b);
+  });
+  var links = document.querySelectorAll("nav a"), mapa = {};
+  Array.prototype.forEach.call(links, function (a) { mapa[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || !mapa[e.target.id]) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.remove("on"); });
+        mapa[e.target.id].classList.add("on");
+      });
+    }, { rootMargin: "0px 0px -70% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main h2[id]"), function (h) { obs.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DBeaver Export · Descargas</title>
+<meta name="description" content="DBeaver Export 26.21.1: reportes HTML interactivos a partir de exportaciones de DBeaver. Descarga firmada con PGP para Windows y Linux.">
+<style>
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --text: #1F2430; --muted: #5B6476; --line: #DDE2EA;
+    --primary: #2B3453; --primary-fg: #FFFFFF; --accent: #2F6FEB; --code: #EEF1F6; --ok: #1F7A4D;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1115; --surface: #171A21; --text: #E6E9EF; --muted: #A2AAB9; --line: #2A2F3A;
+      --primary: #8FA6E8; --primary-fg: #0F1115; --accent: #8FB3FF; --code: #20242D; --ok: #5CC38E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1115; --surface: #171A21; --text: #E6E9EF; --muted: #A2AAB9; --line: #2A2F3A;
+    --primary: #8FA6E8; --primary-fg: #0F1115; --accent: #8FB3FF; --code: #20242D; --ok: #5CC38E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header.top { padding: 40px 0 24px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.01em; }
+  .lead { margin: 8px 0 0; color: var(--muted); max-width: 62ch; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: 0.95rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 18px;
+          margin: 0 0 18px; }
+  h2 { margin: 0 0 12px; font-size: 1.3rem; }
+  h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; }
+  .version { font-size: 1.05rem; color: var(--muted); }
+  .version b { color: var(--text); font-size: 1.6rem; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600;
+         background: var(--primary); color: var(--primary-fg); text-decoration: none; }
+  .btn:hover { filter: brightness(1.08); }
+  .files { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; font-size: 0.95rem; }
+  code, pre { font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace; font-size: 0.9rem; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  code.hash, code.fpr { display: block; padding: 10px 12px; overflow-wrap: anywhere; }
+  code.fpr { font-size: 1.05rem; letter-spacing: 0.03em; }
+  pre { position: relative; background: var(--code); border-radius: 8px; padding: 34px 14px 12px; margin: 8px 0 14px;
+        overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .copy { position: absolute; top: 6px; right: 6px; font: inherit; font-size: 0.8rem; padding: 3px 8px; cursor: pointer;
+          color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid2 > * { min-width: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .ver { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+  .ver:first-of-type { border-top: 0; padding-top: 0; }
+  .ver header { display: flex; gap: 10px; align-items: baseline; }
+  .ver h3 { margin: 0; }
+  .ver ul { margin: 6px 0; padding-left: 20px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .theme { font: inherit; font-size: 0.9rem; padding: 6px 10px; cursor: pointer; color: var(--text);
+           background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  footer { padding: 18px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 720px) {
+    .hero, .grid2 { grid-template-columns: 1fr; }
+    .card { padding: 18px 16px 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="top-row">
+    <h1>DBeaver Export</h1>
+    <button class="theme" type="button" hidden aria-label="Cambiar tema claro / oscuro">◐ Tema</button>
+  </div>
+  <p class="lead">Convierte el HTML que exporta DBeaver en un reporte interactivo para Edge o Chrome: filtrar, ordenar,
+    graficar y copiar a Outlook o Teams. Funciona sin servidor ni conexión (<code>file://</code>), en Windows y Linux.</p>
+  <p class="lead" lang="en">Turns DBeaver's HTML export into an interactive, offline report. Signed downloads for Windows and Linux.</p>
+  <nav class="toc" aria-label="Secciones">
+    <a href="#descarga">Descarga</a><a href="#verificar">Verificar</a><a href="#instalacion-windows">Instalar en Windows</a>
+    <a href="#instalacion-linux">Instalar en Linux</a><a href="#requisitos">Requisitos</a><a href="#clave">Clave PGP</a>
+    <a href="#historial">Historial</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="card" id="descarga" aria-labelledby="t-descarga">
+    <h2 id="t-descarga">Descarga</h2>
+    <div class="hero">
+      <div>
+        <div class="version">Versión actual <b>26.21.1</b> · 2026-11-21</div>
+        <p class="muted">DBeaver_Export_v26.21.1_Windows_Linux.zip · 338.542 bytes · Windows y Linux en un solo ZIP</p>
+      </div>
+      <a class="btn" href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip" download>⬇ Descargar para Windows / Linux</a>
+    </div>
+    <p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt">SHA256SUMS.txt</a> <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip.asc">Firma del ZIP (.asc)</a>
+      <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt.asc">Firma de SHA256SUMS.txt (.asc)</a> <a href="signing-key.asc">Clave pública PGP</a>
+      <a href="https://github.com/monosabio/dbeaver-export-downloads/releases">Todas las versiones en GitHub</a></p>
+    <h3>SHA-256 del ZIP</h3>
+    <code class="hash">6d9a4a0a4fdf34f2306406c61c921e49e849a7e63d8decfcaeb00c80530f36e6</code>
+  </section>
+
+  <section class="card" id="verificar" aria-labelledby="t-verificar">
+    <h2 id="t-verificar">Verificar la descarga</h2>
+    <p>Guardá en una misma carpeta el ZIP, <code>SHA256SUMS.txt</code>, las dos firmas <code>.asc</code> y la clave
+      pública. El hash debe ser exactamente el de arriba y las firmas deben ser <span class="ok">Good signature</span>
+      de la clave con huella <code>BBA9 87AA B8D7 38A0 548D B03A 88A1 DE79 6ADE F15A</code>.</p>
+    <div class="grid2">
+      <div>
+        <h3>Windows (PowerShell y Gpg4win)</h3>
+<pre><code>(Get-FileHash .\DBeaver_Export_v26.21.1_Windows_Linux.zip -Algorithm SHA256).Hash.ToLower()
+gpg --import .\signing-key.asc
+gpg --fingerprint BBA987AAB8D738A0548DB03A88A1DE796ADEF15A
+gpg --verify .\DBeaver_Export_v26.21.1_Windows_Linux.zip.asc .\DBeaver_Export_v26.21.1_Windows_Linux.zip
+gpg --verify .\SHA256SUMS.txt.asc .\SHA256SUMS.txt</code></pre>
+      </div>
+      <div>
+        <h3>Linux</h3>
+<pre><code>sha256sum -c SHA256SUMS.txt
+gpg --import signing-key.asc
+gpg --fingerprint BBA987AAB8D738A0548DB03A88A1DE796ADEF15A
+gpg --verify DBeaver_Export_v26.21.1_Windows_Linux.zip.asc DBeaver_Export_v26.21.1_Windows_Linux.zip
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</code></pre>
+      </div>
+    </div>
+    <p class="muted">GnuPG puede advertir que la clave no está certificada por una firma de confianza: es normal. Lo que
+      importa es que diga <i>Good signature</i> y que la huella sea exactamente la publicada aquí.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="instalacion-windows" aria-labelledby="t-win">
+      <h2 id="t-win">Instalar en Windows</h2>
+      <ol>
+        <li>Extraé <b>todo</b> el ZIP en una carpeta (no lo ejecutes desde dentro del ZIP).</li>
+        <li>Ejecutá <code>instalar.bat</code> y seguí el asistente. No necesita permisos de administrador.</li>
+        <li>Si las reglas de seguridad del equipo no permiten el asistente, seguí la guía manual.</li>
+      </ol>
+      <p><a href="guides/INSTALACION_WINDOWS.html">Guía de instalación para Windows</a> (también incluida en el ZIP).</p>
+    </section>
+    <section class="card" id="instalacion-linux" aria-labelledby="t-linux">
+      <h2 id="t-linux">Instalar en Linux</h2>
+      <ol>
+        <li>Extraé todo el ZIP.</li>
+        <li>Ejecutá <code>sh instalar.sh</code> desde esa carpeta, <b>sin</b> <code>sudo</code>.</li>
+        <li>Elegí el Python para los reportes en la ventana y revisá la vista previa antes de instalar.</li>
+      </ol>
+      <p><a href="guides/INSTALACION_LINUX.html">Guía de instalación para Linux</a> (también incluida en el ZIP).</p>
+    </section>
+  </div>
+
+  <section class="card" id="python-linux" aria-labelledby="t-py">
+    <h2 id="t-py">Python en Linux (pyenv y entornos)</h2>
+    <p>El instalador separa dos cosas: el Python que abre la ventana (necesita Tkinter, paquete <code>python3-tk</code>)
+      y el Python que genera los reportes (no necesita interfaz gráfica). Busca intérpretes 3.8 o posteriores en
+      <code>PATH</code>, <code>/usr/bin</code>, <code>/usr/local/bin</code>, <code>~/.local/bin</code>, pyenv
+      (<code>~/.pyenv/versions</code> y <code>PYENV_ROOT</code>) y los entornos de <code>VIRTUAL_ENV</code> o
+      <code>CONDA_PREFIX</code>, y valida cada uno generando un HTML de prueba. Para elegir uno a mano:
+      <code>sh instalar.sh --python /ruta/absoluta/al/python</code>; para ver los detectados:
+      <code>sh instalar.sh --list-pythons</code>.</p>
+  </section>
+
+  <section class="card" id="requisitos" aria-labelledby="t-req">
+    <h2 id="t-req">Requisitos y compatibilidad</h2>
+    <table>
+      <tr><th>Sistema</th><td>Windows 10/11 o Linux con escritorio. Navegador Edge o Chrome para ver los reportes.</td></tr>
+      <tr><th>Python</th><td>Python 3 (biblioteca estándar; no necesita paquetes de pip). Linux: 3.8 o posterior. Windows: el <code>python.exe</code> real, no el alias de Microsoft Store.</td></tr>
+      <tr><th>Windows</th><td>PowerShell con WinForms para el asistente de instalación.</td></tr>
+      <tr><th>Linux</th><td><code>python3-tk</code> para la ventana y <code>xdg-utils</code>.</td></tr>
+      <tr><th>DBeaver</th><td>Exportación <i>Export data → HTML</i>. Con la extensión HTML Export, usá una versión del motor que esa extensión declare compatible.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="clave" aria-labelledby="t-clave">
+    <h2 id="t-clave">Clave de firma PGP</h2>
+    <p>Cada versión publicada aquí está firmada con esta clave, la misma que firma la extensión HTML Export.</p>
+    <code class="fpr">BBA9 87AA B8D7 38A0 548D B03A 88A1 DE79 6ADE F15A</code>
+    <p class="muted">Identidad: HTML Export release signing &lt;info@wierny.net&gt; · <a href="signing-key.asc">signing-key.asc</a></p>
+  </section>
+
+  <section class="card" id="historial" aria-labelledby="t-hist">
+    <h2 id="t-hist">Historial de versiones</h2>
+<article class="ver"><header><h3>26.21.1</h3><span class="muted">2026-11-21</span></header><ul><li>enlaces de ayuda y del pie apuntan al sitio público de descargas</li></ul><p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip">ZIP</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip.asc">ZIP.asc</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a></p><code class="hash">6d9a4a0a4fdf34f2306406c61c921e49e849a7e63d8decfcaeb00c80530f36e6</code></article>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>DBeaver Export · Apache License 2.0 (<a href="LICENSE">LICENSE</a>, <a href="NOTICE">NOTICE</a>) ·
+    <a href="https://github.com/monosabio/dbeaver-export-downloads">github.com/monosabio/dbeaver-export-downloads</a> · <a href="site.json">site.json</a></p>
+  <p>Proyecto independiente, no afiliado a DBeaver Corp.</p>
+</footer>
+<script>
+(function () {
+  // Opcional: la pagina funciona igual sin JavaScript.
+  var root = document.documentElement, btn = document.querySelector(".theme");
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark"
+                 : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var next = dark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+  if (!navigator.clipboard) return;
+  document.querySelectorAll("pre").forEach(function (pre) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copiar";
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(pre.querySelector("code").textContent).then(function () {
+        b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar"; }, 1500);
+      }, function () {});
+    });
+    pre.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

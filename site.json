@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "name": "DBeaver Export",
+  "signing_key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+  "url": "https://monosabio.github.io/dbeaver-export-downloads/",
+  "versions": [
+    {
+      "changes": [
+        "enlaces de ayuda y del pie apuntan al sitio público de descargas"
+      ],
+      "commit": "f393e5e7b5162bd96b8c2ef5aa2a77c5c31f867b",
+      "date": "2026-11-21",
+      "files": {
+        "DBeaver_Export_v26.21.1_Windows_Linux.zip": {
+          "sha256": "6d9a4a0a4fdf34f2306406c61c921e49e849a7e63d8decfcaeb00c80530f36e6",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.21.1_Windows_Linux.zip.asc": {
+          "sha256": "eb6313a7f1244227eeeda3a468a5638a8530b8f68e7a5bf4a9078c6e02cdb259",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "d7ff9839da34a576f1b650e85da233ee68db310fae6bd66c1733b8994b60bf50",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "37a148baf7e7dbf46c74af5c7469f8f906b2f3e66cfeaaa40a85dc1fea361007",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.21.1",
+      "version": "26.21.1",
+      "zip": {
+        "name": "DBeaver_Export_v26.21.1_Windows_Linux.zip",
+        "sha256": "6d9a4a0a4fdf34f2306406c61c921e49e849a7e63d8decfcaeb00c80530f36e6",
+        "size": 338542
+      }
+    }
+  ]
+}

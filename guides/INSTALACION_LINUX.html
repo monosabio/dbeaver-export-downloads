@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="tools/generar_ayuda.py (desde INSTALACION_LINUX.md)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Instalación Linux</title>
+<style>
+:root {
+  --bg: #F5F7FB; --surface: #FFFFFF; --text: #1E2433; --muted: #5A6273; --line: #DDE2E9;
+  --accent: #3B6FD8; --brand: #2B3453; --code-bg: #F1F4F9; --code-text: #22304A;
+  --shadow: 0 1px 2px rgba(20,30,60,.06), 0 6px 20px rgba(20,30,60,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151C; --surface: #1A1F2A; --text: #E4E8F0; --muted: #A3ABBA; --line: #2C3443;
+    --accent: #7FA6F5; --brand: #C9D4F2; --code-bg: #0F131A; --code-text: #D6DEEE;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Ubuntu, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.top { background: var(--brand); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { .top { background: #232B3D; } }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; gap: 14px; align-items: center; }
+.logo { flex: none; }
+.top h1 { margin: 0; font-size: 1.45rem; line-height: 1.25; font-weight: 650; }
+.top p { margin: 2px 0 0; opacity: .8; font-size: .92rem; }
+.layout { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; display: grid;
+  grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+nav { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); max-height: calc(100vh - 32px); overflow: auto; }
+nav b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 8px; }
+nav a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .93rem; line-height: 1.35; }
+nav a:hover { background: var(--code-bg); }
+nav a.on { background: var(--code-bg); color: var(--accent); font-weight: 600; }
+main { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 8px 40px 32px; box-shadow: var(--shadow); max-width: 860px; }
+h2 { font-size: 1.35rem; margin: 2.1em 0 .6em; padding-top: .2em; border-top: 1px solid var(--line); }
+main > h2:first-child { border-top: 0; margin-top: 1.1em; }
+h3 { font-size: 1.08rem; margin: 1.6em 0 .4em; }
+p, li { max-width: 72ch; }
+ol, ul { padding-left: 1.4em; }
+li { margin: .35em 0; }
+li > ol, li > ul { margin: .3em 0; }
+code { font: .88em/1.4 Consolas, "Cascadia Mono", "Ubuntu Mono", Menlo, monospace; background: var(--code-bg);
+  color: var(--code-text); padding: .12em .38em; border-radius: 5px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.code { position: relative; margin: 1em 0; }
+.code pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; overflow: auto; }
+.code pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-height: 1.55; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 600 .78rem/1 inherit; padding: 6px 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.tbl { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 650; }
+tr:last-child td { border-bottom: 0; }
+footer { color: var(--muted); font-size: .85rem; margin-top: 2.4em; padding-top: 1em; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 48px; gap: 16px; }
+  main { max-width: none; min-width: 0; }
+  nav { position: static; max-height: none; }
+  main { padding: 4px 18px 24px; }
+  .top-in { padding: 18px 16px; }
+}
+@media print {
+  body { background: #FFFFFF; color: #000000; } nav, .copy { display: none; }
+  .layout { display: block; padding: 0; } main { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .top { background: none; color: #000000; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity=".14"/><rect x="7" y="8" width="18" height="16" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2"/><rect x="7" y="8" width="18" height="5" rx="2.5" fill="#FFFFFF"/><line x1="13.5" y1="13" x2="13.5" y2="24" stroke="#FFFFFF" stroke-width="1.6"/><line x1="7" y1="18.5" x2="25" y2="18.5" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+<div><h1>Instalación Linux</h1><p>DBeaver Export · Guía de instalación · Linux · funciona sin conexión</p></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Contenido"><b>Contenido</b>
+<a href="#requisitos-y-alcance">Requisitos y alcance</a>
+<a href="#instalar-y-revisar">Instalar y revisar</a>
+<a href="#configurar-dbeaver">Configurar DBeaver</a>
+<a href="#prueba-sin-escritorio-y-diagnostico">Prueba sin escritorio y diagnóstico</a>
+<a href="#actualizacion-y-seguridad">Actualización y seguridad</a>
+<a href="#desinstalacion">Desinstalación</a>
+</nav>
+<main>
+<h2 id="requisitos-y-alcance">Requisitos y alcance</h2>
+<p>Orientado a Ubuntu y Linux Mint de escritorio (por ejemplo, Ubuntu 22.04/24.04 y Mint 21/22). Requiere Python <strong>3.8 o posterior</strong>, <strong>Tkinter</strong> (<code>python3-tk</code>), una sesión gráfica y un usuario normal. El instalador no instala DBeaver, Python ni el navegador, y no configura conexiones a bases de datos ni modifica el workspace de DBeaver.</p>
+<p>El formateador original tiene un motor de plantillas mínimo integrado. Linux usa ese motor con <code>python -I -S -B</code>, sin cargar paquetes del usuario, <code>PYTHONPATH</code> ni <code>site-packages</code>. No hacen falta Jinja2, entornos virtuales o descargas de código. No se cambia el formateador para lograrlo.</p>
+<p>Si faltan herramientas, instalá <code>python3</code>, <code>python3-tk</code> y <code>xdg-utils</code> con el gestor de software de Ubuntu/Mint. El instalador de este proyecto nunca invoca <code>sudo</code> ni <code>apt</code>. Para abrir HTML necesitás una sesión gráfica y un navegador asociado al formato.</p>
+<h2 id="instalar-y-revisar">Instalar y revisar</h2>
+<ol><li>Descargá el paquete ZIP y extraelo en una carpeta real, sin enlaces simbólicos. Conservá juntos Python, <code>report/</code> y los nuevos archivos Linux.</li><li>Abrí una terminal en esa carpeta.</li><li>Ejecutá <code>sh instalar.sh</code>: se abre la <strong>interfaz gráfica</strong>. También podés usar <code>sh instalar.sh --gui</code> para seleccionarla explícitamente. El selector superior <strong>Idioma</strong> permite elegir español, inglés, francés, portugués o polaco. El cambio se aplica sin reiniciar la ventana.</li><li>Elegí <strong>Python para reportes</strong> en la lista de versiones validadas. <strong>Detectar</strong> vuelve a buscar y <strong>Buscar…</strong> permite elegir otro ejecutable. Revisá también las carpetas <strong>Scripts</strong> y <strong>Exportados</strong>. Podés escribir rutas o usar <strong>Elegir…</strong> para abrir el selector de carpetas.</li><li>Pulsá <strong>Vista previa</strong>: muestra los archivos nuevos, iguales o por actualizar, sin escribir nada. Si hay un problema, aparece un mensaje con su motivo.</li><li>Pulsá <strong>Instalar / Actualizar</strong>, revisá el resumen y confirmá. Cancelar no instala. La ventana permanece receptiva mientras se verifican los archivos.</li><li>Al terminar se habilitan <strong>Copiar</strong> para <strong>Directory</strong>, <strong>Command</strong> y <strong>Working Directory</strong>, además de <strong>Copiar todo</strong>. Pegá cada valor en su campo de DBeaver y mantené la ventana abierta mientras pegás (algunos escritorios conservan el portapapeles solamente mientras la aplicación está abierta).</li></ol>
+<p>La ventana abre la pestaña <strong>Vista previa y resultado</strong> al revisar el plan y cambia a <strong>Configurar DBeaver</strong> después de una instalación verificada. Podés volver a cualquiera de las dos pestañas para consultar el detalle o copiar los campos.</p>
+<p>Los campos de configuración son de solo lectura y se completan con las rutas realmente instaladas. Si cambiás una carpeta, se limpian y se deshabilita Copiar hasta que instales y verifiques los nuevos destinos. No se instala al elegir una carpeta ni al cerrar la ventana. Durante la instalación se bloquean los cambios de rutas y el cierre para permitir que termine la escritura o la recuperación.</p>
+<h3 id="ventana-compacta-e-idioma">Ventana compacta e idioma</h3>
+<p>La altura inicial pasa de 790 a un máximo de <strong>640 píxeles</strong> y se ajusta a la pantalla. Se redujeron márgenes y espacios entre controles; se quitó la barra horizontal de progreso. Los mensajes de estado siguen informando la búsqueda, validación e instalación. El detalle conserva desplazamiento vertical y las líneas largas se ajustan al ancho disponible.</p>
+<p>Se verificó la interfaz en una pantalla virtual de <strong>1366×768</strong>, además de comprobar los botones de instalación, copia y cierre con la ventana reducida a <strong>780×600</strong> en los cinco idiomas.</p>
+<p>La primera apertura usa el idioma del sistema cuando está disponible; si no, usa español. El selector <strong>Idioma / Language</strong> cambia etiquetas, pestañas, mensajes, confirmaciones y diagnósticos conocidos. Los nombres de los campos <strong>Directory</strong>, <strong>Command</strong> y <strong>Working Directory</strong> se conservan para corresponder con la configuración de DBeaver. Las rutas, el comando copiado y el Python elegido no se modifican al cambiar de idioma. Los detalles técnicos que provienen de Python o del sistema pueden conservar su texto original.</p>
+<p>La elección se guarda, al usar el selector, en:</p>
+<div class="code"><pre><code>~/.local/share/DBeaverExport/installer-preferences.json</code></pre></div>
+<p>Es una preferencia privada del instalador (archivo <code>600</code>, carpeta propia <code>700</code>), independiente del manifiesto de instalación y de las preferencias de los reportes. No modifica <code>.bashrc</code>, <code>.profile</code> ni la configuración global del equipo. También se puede abrir la GUI en un idioma específico, sin cambiar la preferencia guardada hasta que se use el selector:</p>
+<div class="code"><pre><code>sh instalar.sh --language en
+sh instalar.sh --language fr</code></pre></div>
+<p>Los códigos son <code>es</code>, <code>en</code>, <code>fr</code>, <code>pt</code> y <code>pl</code>. La opción <code>--language</code> corresponde a la interfaz gráfica; no cambia el idioma del reporte HTML ni el de la consola. Extraé el paquete completo: <code>installer_i18n.json</code> debe permanecer junto al instalador.</p>
+<p>No se necesita <code>chmod +x</code> si se usa <code>sh instalar.sh</code>. Para automatización, después de revisar el origen del paquete, se puede usar <code>sh instalar.sh --yes</code>.</p>
+<h3 id="alternativa-por-terminal">Alternativa por terminal</h3>
+<p>Tkinter no hace falta para la variante por terminal:</p>
+<div class="code"><pre><code>sh instalar.sh --dry-run  # vista previa sin ventanas ni escrituras
+sh instalar.sh --cli     # revisión y confirmación por terminal con s
+sh instalar.sh --yes     # confirmación automática, sin interfaz gráfica</code></pre></div>
+<p><code>--dry-run</code> y <code>--yes</code> seleccionan el modo terminal y no se combinan con <code>--gui</code>. Si falta Tkinter o no hay escritorio, se informa el problema y la opción <code>--cli</code>; no se cambia silenciosamente de interfaz.</p>
+<p>Para consultar las instalaciones detectadas: <code>sh instalar.sh --list-pythons</code>. Para elegir explícitamente un intérprete: agregá <code>--python /ruta/absoluta/al/python</code> a la ejecución por GUI o terminal. La ruta del ejemplo es un marcador: usá la ruta real que muestre la detección. Ver <a href="https://monosabio.github.io/dbeaver-export-downloads/#python-linux" target="_blank" rel="noopener noreferrer">selección de Python y pyenv</a>.</p>
+<p>Rutas predeterminadas:</p>
+<div class="code"><pre><code>~/.local/share/DBeaverExport/
+├── installer-preferences.json       # idioma de la GUI, si se eligió en el selector
+├── Scripts/
+│   ├── fmt_dbeaver.sh                # entrada generada para DBeaver
+│   ├── fmt_dbeaver_linux.py
+│   ├── formatear_html_dbeaver_v7.py
+│   ├── report/
+│   ├── .dbeaver-export-linux.json    # inventario SHA-256 y permisos
+│   ├── .linux-install.lock          # bloqueo entre instalaciones; puede permanecer
+│   └── fmt_dbeaver.log              # se crea al ejecutar una exportación
+└── Exports/                         # tus exportaciones; no se borran al actualizar</code></pre></div>
+<p>Se pueden elegir otras carpetas dentro del perfil real del usuario:</p>
+<div class="code"><pre><code>sh instalar.sh \
+  --scripts "$HOME/Documentos/DBeaverExport/Scripts" \
+  --exports "$HOME/Documentos/DBeaverExport/Exports"</code></pre></div>
+<p>Ambas deben ser subcarpetas de <code>DBeaverExport</code>, separadas y sin anidarse entre sí ni con el origen. No se permiten destinos fuera del perfil, rutas relativas, componentes <code>.</code> o <code>..</code>, enlaces ni carpetas ocultas arbitrarias. La excepción es <code>~/.local/share</code>. El perfil se obtiene del registro del usuario del sistema, no de un valor <code>HOME</code> enviado al proceso. Se admiten espacios, tildes y comillas.</p>
+<h2 id="configurar-dbeaver">Configurar DBeaver</h2>
+<p>En el asistente <strong>Export data → Output</strong>:</p>
+<ul><li><strong>Directory:</strong> ruta absoluta de <code>Exports</code> que muestra el instalador.</li><li>Activar <strong>Execute process</strong>, entrar en <strong>Configure</strong> y usar:<ul><li><strong>Command:</strong> <code>./fmt_dbeaver.sh ${file}</code></li><li><strong>Working Directory:</strong> ruta absoluta de <code>Scripts</code>, sin agregar comillas al campo.</li></ul></li><li>Desmarcar <strong>Show exported file in system explorer</strong> para evitar una segunda apertura.</li></ul>
+<p>No agregues <code>sh -c</code>, <code>bash -c</code> ni <code>eval</code> al comando. El script es ejecutable y pasa las rutas como argumentos separados. El adaptador procesa exclusivamente archivos regulares dentro de <code>Exports</code>, también en subcarpetas. No acepta enlaces ni archivos fuera de ese destino.</p>
+<div class="tbl"><table><thead><tr><th>Exportación</th><th>Acción</th></tr></thead><tbody><tr><td><code>.html</code> / <code>.htm</code>, sin distinguir mayúsculas</td><td>Formatear <strong>en el mismo archivo</strong>, copiar assets y pedir al navegador que lo abra</td></tr><tr><td>CSV, XLSX u otro formato</td><td>Abrir la carpeta con <code>xdg-open</code>; no ejecutar ni modificar el archivo</td></tr><tr><td>Sin argumento o con <code>${file}</code> sin resolver</td><td>Elegir el archivo regular no oculto más reciente del primer nivel de <code>Exports</code></td></tr><tr><td>Carpeta vacía</td><td>Terminar correctamente sin acción</td></tr><tr><td>Ruta explícita inválida o fuera de <code>Exports</code></td><td>Error; no elegir otro archivo silenciosamente</td></tr></tbody></table></div>
+<p>Si <code>${file}</code> no se resuelve en tu versión de DBeaver, el respaldo por fecha es equivalente al BAT. Para evitar ambigüedad con varias exportaciones simultáneas, preferí pasar el archivo real y verificá la variable en tu versión de DBeaver. Conservá una copia de los HTML crudos si necesitás retenerlos: <code>--inplace</code> es el comportamiento del wrapper Windows original.</p>
+<p>Los assets se generan en <code>Exports/assets/</code> o junto al HTML de una subcarpeta. Para compartir un reporte, compartí también su carpeta <code>assets/</code>. El formateador original también permite crear un HTML autónomo con <code>--assets inline</code> al ejecutarlo directamente; esta opción no es necesaria para la instalación.</p>
+<h2 id="prueba-sin-escritorio-y-diagnostico">Prueba sin escritorio y diagnóstico</h2>
+<p>Después de exportar un HTML de prueba a <code>Exports</code>:</p>
+<div class="code"><pre><code>cd "$HOME/.local/share/DBeaverExport/Scripts"
+./fmt_dbeaver.sh --no-open "$HOME/.local/share/DBeaverExport/Exports/prueba.html"</code></pre></div>
+<p><code>--no-open</code> realiza el procesamiento real sin iniciar navegador ni administrador de archivos. También sirve para automatización. Los argumentos de la configuración de DBeaver no necesitan incluir esa opción.</p>
+<p>El registro está en <code>Scripts/fmt_dbeaver.log</code>, con permisos privados <code>600</code>. Registra rutas, motor de plantillas, resultado del formateador y errores; tratá las rutas y los nombres de archivos como información privada al compartirlo. Los fallos del formateador o de <code>xdg-open</code> conservan su código de salida.</p>
+<div class="tbl"><table><thead><tr><th>Problema</th><th>Acción</th></tr></thead><tbody><tr><td>Falta Python</td><td>Instalar <code>python3</code> con el gestor de software</td></tr><tr><td>Falta Tkinter o no se abre la ventana</td><td>Instalar <code>python3-tk</code> y ejecutar desde una sesión gráfica; alternativa: <code>sh instalar.sh --cli</code></td></tr><tr><td>Falta <code>xdg-open</code></td><td>Instalar <code>xdg-utils</code>; para probar sin abrir usar <code>--no-open</code></td></tr><tr><td>No se abre el navegador</td><td>Revisar asociación HTML y sesión gráfica; el formateador original no considera fatal un error de apertura</td></tr><tr><td>Permisos inseguros</td><td>Revisar el propietario y la escritura de grupo/otros de la ruta indicada; no usar <code>sudo</code> para instalar</td></tr><tr><td>Enlace detectado</td><td>Elegir carpetas y archivos reales; no eliminar enlaces personales automáticamente</td></tr><tr><td>Archivo instalado modificado o ausente</td><td>Guardar tus cambios y reinstalar en una nueva carpeta privada; no se ofrece <code>--force</code></td></tr><tr><td>Colisión con archivo ajeno</td><td>Elegir una carpeta <code>Scripts</code> vacía o migrar manualmente después de guardar tus archivos</td></tr><tr><td>DBeaver Snap/Flatpak no accede al script o a Python</td><td>Revisar los permisos del sandbox o usar la edición nativa de DBeaver; el instalador no cambia permisos del sistema</td></tr></tbody></table></div>
+<h3 id="html-rechazado-por-propietario-o-permisos">HTML rechazado por propietario o permisos</h3>
+<p>Si el log llega a <code>INICIO</code> y después indica un problema de propietario o permisos del archivo <code>.html</code>, el lanzador y Python ya están ejecutándose. La versión inicial del adaptador rechazaba también los HTML con modo <code>0664</code>, que DBeaver puede crear cuando el usuario trabaja con <code>umask 0002</code>.</p>
+<p>El paquete corregido acepta ese caso cuando el archivo es regular, pertenece al usuario actual, está dentro de <code>Exports</code> y no tiene enlaces. Antes de formatear, quita únicamente la escritura de grupo de ese HTML mediante un descriptor validado (<code>0664 → 0644</code>) y lo registra. El formateador original genera después el HTML final con permisos privados <code>0600</code>. No se cambian permisos de carpetas, scripts o archivos ajenos. Para CSV/XLSX solo se abre la carpeta y se conservan el contenido y los permisos del archivo.</p>
+<p>Se siguen rechazando archivos con otro propietario, enlaces y escritura para otros usuarios (<code>0666</code>), y se mantienen los controles estrictos de directorios, assets, scripts y log. Los errores ahora distinguen <strong>Propietario incorrecto</strong> de <strong>Permisos inseguros</strong> e incluyen modo, UID del archivo y UID esperado.</p>
+<p>Para actualizar una instalación anterior:</p>
+<ol><li>Descargá y extraé nuevamente el ZIP completo actualizado.</li><li>Ejecutá <code>sh instalar.sh</code> desde la carpeta del paquete y elegí las mismas rutas de Scripts y Exportados. Confirmá <strong>Instalar / Actualizar</strong> para actualizar el adaptador.</li><li>En DBeaver usá el comando <code>./fmt_dbeaver.sh ${file}</code> y el Working Directory de Scripts que muestra el instalador.</li><li>Durante el diagnóstico, desmarcá <strong>Delete export file if export fails</strong> para conservar el HTML si vuelve a fallar el proceso. Esa opción puede borrar el archivo exportado cuando el adaptador devuelve un error.</li></ol>
+<p>Si el error continúa, revisá los valores de propietario y permisos que muestra el nuevo log. Para consultar un archivo concreto desde la terminal:</p>
+<div class="code"><pre><code>id -u
+stat -c 'modo=%a uid=%u gid=%g %n' /ruta/completa/al/export.html</code></pre></div>
+<h2 id="actualizacion-y-seguridad">Actualización y seguridad</h2>
+<p>Ejecutá el nuevo paquete con las mismas rutas. El plan marca <code>NUEVO</code>, <code>IGUAL</code> y <code>ACTUALIZAR</code>. Una segunda instalación del mismo paquete no reescribe archivos iguales. Las rutas configuradas quedan en el lanzador generado; repetí los argumentos personalizados al actualizar para conservarlas.</p>
+<p>El instalador:</p>
+<ul><li>Rechaza root/elevación y nunca modifica archivos de sistema, el Python instalado, perfiles del shell o la configuración interna de DBeaver.</li><li>Crea directorios <code>700</code>, recursos y manifiesto <code>600</code>, y lanzador <code>700</code>. Rechaza rutas de destino que otro usuario/grupo pueda escribir o que pertenezcan a otro usuario.</li><li>Rechaza enlaces simbólicos, enlaces duros en archivos y elementos especiales, tanto en recursos del paquete como en archivos afectados del destino.</li><li>Compara hashes y permisos contra su manifiesto antes de actualizar. Conserva recursos de versiones anteriores y archivos ajenos; nunca borra árboles de carpetas.</li><li>Prepara temporales y respaldos privados, comprueba integridad y usa reemplazos atómicos por archivo. Revalida el plan después de la confirmación y evita dos instaladores simultáneos sobre el mismo destino.</li><li>Ante un error intenta recuperar <strong>solo los archivos que cambió</strong>. Si un tercero los modifica durante la recuperación, no los pisa: conserva los respaldos y muestra la ubicación <code>.linux-stage-*</code> para revisión manual. Pueden quedar carpetas vacías y el lock después de un fallo.</li></ul>
+<p>La recuperación cubre errores del proceso, no garantiza una transacción completa ante un corte de energía o <code>kill -9</code>. Las comprobaciones de rutas no son una frontera de aislamiento frente a un proceso malicioso del mismo usuario que reemplace directorios concurrentemente. Ejecutá únicamente paquetes de origen confiable y no edites los destinos durante la instalación. Los hashes documentan integridad; no son una firma de autenticidad.</p>
+<p>Estos controles corresponden al instalador y al adaptador nuevos. El contenido de los reportes y los componentes del ZIP mantienen su comportamiento original; esta incorporación no constituye una auditoría integral del código web.</p>
+<h2 id="desinstalacion">Desinstalación</h2>
+<p>No se incluye borrado automático. Quitá primero la acción <strong>Execute process</strong> en DBeaver y, con el administrador de archivos, revisá <code>Scripts</code> antes de eliminar los archivos de la instalación que no necesites. Conservá <code>Exports</code>, sus assets y cualquier archivo personal. No hace falta eliminar <code>DBeaverExport</code> completo.</p>
+<footer>Generado desde <code>docs/INSTALACION_LINUX.md</code>. Guía incluida en el paquete de DBeaver Export; no requiere internet.</footer>
+</main>
+</div>
+<script>
+(function () {
+  function copiar(texto, boton) {
+    function ok() { boton.textContent = "Copiado"; setTimeout(function () { boton.textContent = "Copiar"; }, 1400); }
+    function viejo() {
+      var t = document.createElement("textarea"); t.value = texto; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, viejo);
+    else viejo();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".code"), function (bloque) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copiar";
+    b.setAttribute("aria-label", "Copiar al portapapeles");
+    b.addEventListener("click", function () { copiar(bloque.querySelector("code").textContent, b); });
+    bloque.appendChild(b);
+  });
+  var links = document.querySelectorAll("nav a"), mapa = {};
+  Array.prototype.forEach.call(links, function (a) { mapa[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || !mapa[e.target.id]) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.remove("on"); });
+        mapa[e.target.id].classList.add("on");
+      });
+    }, { rootMargin: "0px 0px -70% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main h2[id]"), function (h) { obs.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>
