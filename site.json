@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "vista transpuesta para comparar filas lado a lado (Alt+X)"
+      ],
+      "commit": "038b365a52c20fd517769cd1319eed6fce58814c",
+      "date": "2026-12-11",
+      "files": {
+        "DBeaver_Export_v26.22.0_Windows_Linux.zip": {
+          "sha256": "05a8e1c0f299c5e17fe9af51caa50e84e4ef48e889301f4b6bd4eed2e50b6979",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/DBeaver_Export_v26.22.0_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.22.0_Windows_Linux.zip.asc": {
+          "sha256": "354ba5a1c50318308fd51210e1291c5df7cb78b2cce01c479a729a19c4aaa4b4",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/DBeaver_Export_v26.22.0_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "218ed7d41b32efc949cda6782c7f58998c997dd11a8a58919390566109b58668",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "c8a86a59cf1b1a8ed6cfef464251ddd75208746117a0f925cbe924bc34de0daa",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.22.0",
+      "version": "26.22.0",
+      "zip": {
+        "name": "DBeaver_Export_v26.22.0_Windows_Linux.zip",
+        "sha256": "05a8e1c0f299c5e17fe9af51caa50e84e4ef48e889301f4b6bd4eed2e50b6979",
+        "size": 343192
+      }
+    },
+    {
+      "changes": [
         "enlaces de ayuda y del pie apuntan al sitio público de descargas"
       ],
       "commit": "f393e5e7b5162bd96b8c2ef5aa2a77c5c31f867b",
