@@ -6,6 +6,46 @@
   "versions": [
     {
       "changes": [
+        "**viz:** dibujar sparklines en celdas JSON",
+        "**viz:** integrar sparklines con orden, copia, PNG, transpuesta y detalle",
+        "**viz:** núcleo de visualizaciones en celda (sparkline v1)",
+        "**viz:** personalizar sparklines por columna"
+      ],
+      "commit": "4e9442ca97e074e74ccc860e346bb2ed7101ec55",
+      "date": "2026-12-13",
+      "files": {
+        "DBeaver_Export_v26.23.0_Windows_Linux.zip": {
+          "sha256": "3609a90452b22a00f862275b07c8d8e327eab43caafd2f4924cb579c7effec97",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/DBeaver_Export_v26.23.0_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.23.0_Windows_Linux.zip.asc": {
+          "sha256": "00e2774347beda654036694a620123b63559ca052aefb4758e0332a5301d809f",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/DBeaver_Export_v26.23.0_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "17a8b1ad737c9651667cad6e5cb3a33f9c08e10250ceffe74f66ecdd62ce6b03",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "c691b5abcbdb024e975ed10e28f7490b9aaaa6d7c4cbd3eeb5b48ef32bbdd11a",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.23.0",
+      "version": "26.23.0",
+      "zip": {
+        "name": "DBeaver_Export_v26.23.0_Windows_Linux.zip",
+        "sha256": "3609a90452b22a00f862275b07c8d8e327eab43caafd2f4924cb579c7effec97",
+        "size": 373269
+      }
+    },
+    {
+      "changes": [
         "vista transpuesta para comparar filas lado a lado (Alt+X)"
       ],
       "commit": "038b365a52c20fd517769cd1319eed6fce58814c",

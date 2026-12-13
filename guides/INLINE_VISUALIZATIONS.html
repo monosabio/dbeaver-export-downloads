@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="tools/generar_ayuda.py (desde INLINE_VISUALIZATIONS.md)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>DBeaver Export — Visualizaciones en celda (sparklines)</title>
+<style>
+:root {
+  --bg: #F5F7FB; --surface: #FFFFFF; --text: #1E2433; --muted: #5A6273; --line: #DDE2E9;
+  --accent: #3B6FD8; --brand: #2B3453; --code-bg: #F1F4F9; --code-text: #22304A;
+  --shadow: 0 1px 2px rgba(20,30,60,.06), 0 6px 20px rgba(20,30,60,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151C; --surface: #1A1F2A; --text: #E4E8F0; --muted: #A3ABBA; --line: #2C3443;
+    --accent: #7FA6F5; --brand: #C9D4F2; --code-bg: #0F131A; --code-text: #D6DEEE;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Ubuntu, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.top { background: var(--brand); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) { .top { background: #232B3D; } }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; gap: 14px; align-items: center; }
+.logo { flex: none; }
+.top h1 { margin: 0; font-size: 1.45rem; line-height: 1.25; font-weight: 650; }
+.top p { margin: 2px 0 0; opacity: .8; font-size: .92rem; }
+.layout { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; display: grid;
+  grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+nav { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 10px; box-shadow: var(--shadow); max-height: calc(100vh - 32px); overflow: auto; }
+nav b { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 8px; }
+nav a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .93rem; line-height: 1.35; }
+nav a:hover { background: var(--code-bg); }
+nav a.on { background: var(--code-bg); color: var(--accent); font-weight: 600; }
+main { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 8px 40px 32px; box-shadow: var(--shadow); max-width: 860px; }
+h2 { font-size: 1.35rem; margin: 2.1em 0 .6em; padding-top: .2em; border-top: 1px solid var(--line); }
+main > h2:first-child { border-top: 0; margin-top: 1.1em; }
+h3 { font-size: 1.08rem; margin: 1.6em 0 .4em; }
+p, li { max-width: 72ch; }
+ol, ul { padding-left: 1.4em; }
+li { margin: .35em 0; }
+li > ol, li > ul { margin: .3em 0; }
+code { font: .88em/1.4 Consolas, "Cascadia Mono", "Ubuntu Mono", Menlo, monospace; background: var(--code-bg);
+  color: var(--code-text); padding: .12em .38em; border-radius: 5px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.code { position: relative; margin: 1em 0; }
+.code pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; overflow: auto; }
+.code pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-height: 1.55; overflow-wrap: normal; }
+.copy { position: absolute; top: 8px; right: 8px; font: 600 .78rem/1 inherit; padding: 6px 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.tbl { overflow-x: auto; margin: 1em 0; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 650; }
+tr:last-child td { border-bottom: 0; }
+footer { color: var(--muted); font-size: .85rem; margin-top: 2.4em; padding-top: 1em; border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 48px; gap: 16px; }
+  main { max-width: none; min-width: 0; }
+  nav { position: static; max-height: none; }
+  main { padding: 4px 18px 24px; }
+  .top-in { padding: 18px 16px; }
+}
+@media print {
+  body { background: #FFFFFF; color: #000000; } nav, .copy { display: none; }
+  .layout { display: block; padding: 0; } main { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .top { background: none; color: #000000; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity=".14"/><rect x="7" y="8" width="18" height="16" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2"/><rect x="7" y="8" width="18" height="5" rx="2.5" fill="#FFFFFF"/><line x1="13.5" y1="13" x2="13.5" y2="24" stroke="#FFFFFF" stroke-width="1.6"/><line x1="7" y1="18.5" x2="25" y2="18.5" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+<div><h1>DBeaver Export — Visualizaciones en celda (sparklines)</h1><p>DBeaver Export · Visualizaciones en celda · funciona sin conexión</p></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Contenido"><b>Contenido</b>
+<a href="#que-hace">Qué hace</a>
+<a href="#formato-json-version-1">Formato JSON (versión 1)</a>
+<a href="#uso-en-el-reporte">Uso en el reporte</a>
+<a href="#menu-de-columna-visualizacion-de-celda">Menú de columna: Visualización de celda</a>
+<a href="#orden-filtros-y-busqueda">Orden, filtros y búsqueda</a>
+<a href="#copia-png-vista-transpuesta">Copia, PNG, vista transpuesta</a>
+<a href="#sql-por-motor">SQL por motor</a>
+<a href="#limites-y-rendimiento">Límites y rendimiento</a>
+<a href="#accesibilidad-y-contraste">Accesibilidad y contraste</a>
+<a href="#seguridad">Seguridad</a>
+<a href="#compatibilidad">Compatibilidad</a>
+<a href="#problemas-frecuentes">Problemas frecuentes</a>
+</nav>
+<main>
+<p>Una celda con un JSON con el formato de esta guía se muestra en el reporte como un mini gráfico (línea, área o barras) en lugar de texto. Sirve para ver tendencias por fila sin abrir un gráfico aparte: ventas por mes de cada sucursal, saldo diario de cada cuenta, márgenes de cada producto.</p>
+<h2 id="que-hace">Qué hace</h2>
+<ul><li>La consulta arma el JSON (ver <a href="#sql-por-motor">SQL por motor</a>) y DBeaver lo exporta como texto, igual que cualquier otra columna.</li><li>El reporte reconoce el JSON y dibuja el gráfico en la celda. <strong>El dato no cambia:</strong> filtros, búsqueda global, visor JSON y el texto plano copiado siguen usando el JSON original.</li><li>Si el JSON no cumple el formato, la celda se ve como hasta ahora: vista previa del JSON y botón <code>{ }</code>.</li><li>Funciona sin conexión, en Edge y Chrome, con <code>--assets inline</code> y <code>--assets external</code>. No usa librerías externas.</li><li><code>report/static/js/viz.js</code> es opcional, como la calculadora: si falta (instalación anterior), el reporte funciona igual y las celdas se ven como JSON.</li></ul>
+<h2 id="formato-json-version-1">Formato JSON (versión 1)</h2>
+<p>Ejemplo mínimo:</p>
+<div class="code"><pre><code>{"type": "sparkline", "version": 1, "values": [120, 135, null, 160, 152]}</code></pre></div>
+<p>Ejemplo completo:</p>
+<div class="code"><pre><code>{
+  "type": "sparkline",
+  "version": 1,
+  "chart": "bar",
+  "values": [120000, 135000, null, 160000, -15000],
+  "labels": ["Ene", "Feb", "Mar", "Abr", "May"],
+  "title": "Ingresos",
+  "format": "currency",
+  "currency": "ARS",
+  "decimals": 0,
+  "options": {
+    "color": "auto",
+    "tooltip": true,
+    "showLastValue": true,
+    "showMinMax": false,
+    "showPoints": false,
+    "scale": "individual"
+  }
+}</code></pre></div>
+<div class="tbl"><table><thead><tr><th>Propiedad</th><th>Obligatoria</th><th>Valores</th><th>Si falta o no es válida</th></tr></thead><tbody><tr><td><code>type</code></td><td>sí</td><td>exactamente <code>"sparkline"</code></td><td>se ve como JSON</td></tr><tr><td><code>version</code></td><td>sí</td><td><code>1</code></td><td>se ve como JSON (versiones futuras también)</td></tr><tr><td><code>values</code></td><td>sí</td><td>1 a 500 elementos; cada uno número (entre -1e15 y 1e15) o <code>null</code></td><td>se ve como JSON</td></tr><tr><td><code>chart</code></td><td>no</td><td><code>line</code>, <code>area</code>, <code>bar</code></td><td><code>line</code>; otro valor: se ve como JSON</td></tr><tr><td><code>labels</code></td><td>no</td><td>textos, <strong>mismo largo</strong> que <code>values</code> (cada uno hasta 40 caracteres)</td><td>se usan <code>#1</code>, <code>#2</code>…</td></tr><tr><td><code>title</code></td><td>no</td><td>texto (hasta 120 caracteres)</td><td>nombre de la columna</td></tr><tr><td><code>format</code></td><td>no</td><td><code>number</code>, <code>integer</code>, <code>percent</code>, <code>currency</code></td><td><code>number</code></td></tr><tr><td><code>currency</code></td><td>con <code>currency</code></td><td>código ISO de 3 letras en mayúsculas (<code>ARS</code>, <code>USD</code>, <code>EUR</code>)</td><td>se muestra como número</td></tr><tr><td><code>decimals</code></td><td>no</td><td>entero de 0 a 6</td><td>según el formato</td></tr><tr><td><code>options.tooltip</code></td><td>no</td><td><code>true</code> / <code>false</code></td><td><code>true</code></td></tr><tr><td><code>options.showLastValue</code></td><td>no</td><td><code>true</code> / <code>false</code></td><td><code>false</code></td></tr><tr><td><code>options.showMinMax</code></td><td>no</td><td><code>true</code> / <code>false</code> (línea y área)</td><td><code>false</code></td></tr><tr><td><code>options.showPoints</code></td><td>no</td><td><code>true</code> / <code>false</code> (línea y área)</td><td><code>false</code></td></tr><tr><td><code>options.scale</code></td><td>no</td><td><code>individual</code>, <code>column</code>, <code>fixed</code></td><td><code>individual</code></td></tr><tr><td><code>options.min</code> / <code>options.max</code></td><td>con <code>fixed</code></td><td>números con <code>min &lt; max</code></td><td>escala <code>individual</code></td></tr><tr><td><code>options.color</code></td><td>no</td><td><code>auto</code>, <code>chart-s1</code> … <code>chart-s8</code> (colores de la paleta)</td><td><code>auto</code></td></tr></tbody></table></div>
+<p>Reglas:</p>
+<ul><li><code>null</code> es <strong>sin dato</strong>: corta la línea o deja el hueco de la barra; nunca se toma como 0. Para mostrar un 0, la consulta tiene que devolver 0.</li><li>Los números van en formato JSON (punto decimal, sin separador de miles); no dependen del idioma de la base ni del reporte. Un número entre comillas (<code>"12"</code>) no es válido.</li><li><code>percent</code> usa la convención de <code>Intl</code>: 0.15 se muestra como 15 %.</li><li>Las propiedades desconocidas se ignoran, así que una versión futura puede agregar campos sin romper reportes viejos.</li><li>Escala: <code>individual</code> usa el mínimo y el máximo de la propia celda; <code>column</code>, los de <strong>todas</strong> las filas de la columna (no cambia al filtrar), útil para comparar filas entre sí; <code>fixed</code>, el rango indicado (los valores de afuera se dibujan en el borde). Las barras incluyen siempre el 0, salvo con <code>fixed</code>.</li><li>No se aceptan colores CSS libres: solo los ocho colores de la paleta.</li><li>Esquema JSON para validar en otras herramientas: <code>docs/schema/sparkline-v1.schema.json</code> en el repositorio (el reporte no lo necesita).</li></ul>
+<h2 id="uso-en-el-reporte">Uso en el reporte</h2>
+<ul><li><strong>Tooltip:</strong> al pasar el mouse (o tocar) muestra el título, la etiqueta del punto, el valor y la variación contra el punto anterior.</li><li><strong>Teclado:</strong> con una sola celda de sparkline seleccionada, ← y → recorren los puntos, Inicio y Fin van al primero y al último, y Esc cierra el tooltip.</li><li><strong>Lectores de pantalla:</strong> cada celda tiene un resumen (título, cantidad de valores, último, mínimo y máximo); el dibujo se oculta para no repetirlo.</li><li><strong>Detalle de fila</strong> (doble clic): sparkline grande con el resumen y, debajo, el árbol JSON de siempre.</li><li>El ancho del gráfico sigue al ancho de la columna, sin redibujar.</li></ul>
+<h2 id="menu-de-columna-visualizacion-de-celda">Menú de columna: Visualización de celda</h2>
+<p>En el menú de la columna (botón ⋮ del encabezado) aparece <strong>Visualización de celda…</strong> cuando la columna tiene sparklines o arrays de números.</p>
+<div class="tbl"><table><thead><tr><th>Sección</th><th>Opciones</th></tr></thead><tbody><tr><td>Modo</td><td>Auto (lo que indica el JSON) · Línea · Área · Barras · JSON (crudo: como antes, sin dibujar)</td></tr><tr><td>Mostrar</td><td>Tooltip · Último valor · Mín/Máx · Puntos</td></tr><tr><td>Escala</td><td>Individual · Columna · Fija (mínimo y máximo + Aplicar)</td></tr><tr><td>Ordenar por</td><td>Último valor · Promedio · Suma · Mínimo · Máximo · Variación</td></tr><tr><td>Color</td><td>Auto · ocho colores de la paleta</td></tr><tr><td>Restablecer visualización</td><td>vuelve a lo que indica el JSON</td></tr></tbody></table></div>
+<ul><li>Lo que elegís tiene prioridad sobre las <code>options</code> del JSON, y estas sobre los valores por defecto.</li><li>Se guarda en el navegador por tabla (según los nombres de sus columnas) y por nombre <strong>original</strong> de columna, igual que el resto de la vista: renombrar o mover la columna no la pierde y no afecta a otras tablas. No se guarda ningún dato.</li><li>Una columna con arrays de números (<code>[1, 2, null, 4]</code>) se ve como JSON en Auto; al elegir Línea, Área o Barras se dibuja como sparkline.</li></ul>
+<h2 id="orden-filtros-y-busqueda">Orden, filtros y búsqueda</h2>
+<ul><li>Ordenar la columna usa la métrica de <strong>Ordenar por</strong> (por defecto, el último valor que no sea <code>null</code>). Las celdas sin datos o que no son sparkline van al final, como los NULL. En modo JSON (crudo) se ordena por el texto, como antes.</li><li>Los filtros de texto, los filtros JSON por propiedad (por ejemplo <code>values[*] &gt; 0</code>) y la búsqueda global usan el JSON original.</li></ul>
+<h2 id="copia-png-vista-transpuesta">Copia, PNG, vista transpuesta</h2>
+<ul><li><strong>Copiar Datos</strong> y <strong>Copiar con formato</strong>: en el HTML para Outlook/Teams la celda va como bloques Unicode con el último valor, por ejemplo <code>▁▂▄▆█ $ 1.234</code>, con estilos inline legibles en tema claro. El texto plano (Excel) lleva el JSON original. Se eligió texto porque los clientes de correo suelen quitar los SVG; no se probó el pegado en Outlook, Teams ni Gmail reales.</li><li>Copiar una selección de celdas sigue la misma regla.</li><li><strong>Exportar PNG</strong> y <strong>Copiar como imagen</strong> dibujan el sparkline (y el último valor, si está activo); nunca escriben etiquetas ni títulos del JSON en la imagen.</li><li><strong>Transponer</strong> muestra los sparklines y copia el texto alternativo.</li></ul>
+<h2 id="sql-por-motor">SQL por motor</h2>
+<p>Armá un objeto por fila con <code>values</code> (y <code>labels</code>, opcional) en el <strong>mismo orden</strong>. Para que los meses sin datos aparezcan como <code>null</code> en lugar de desaparecer, cruzá con un calendario (<code>CROSS JOIN</code> de meses + <code>LEFT JOIN</code> de los hechos). <code>COUNT</code> devuelve 0 en esos meses; <code>SUM</code> devuelve <code>NULL</code>.</p>
+<div class="tbl"><table><thead><tr><th>Motor</th><th>Estado del ejemplo</th></tr></thead><tbody><tr><td>PostgreSQL 16</td><td><strong>ejecutado</strong>; el JSON resultante se validó con el reporte</td></tr><tr><td>SQLite 3.44 o posterior</td><td><strong>ejecutado</strong> (3.53); mismo resultado que PostgreSQL</td></tr><tr><td>MariaDB / MySQL, SQL Server, Oracle, Trino / Presto, Hive</td><td><strong>no ejecutados</strong>: sintaxis de referencia, a validar en tu motor</td></tr></tbody></table></div>
+<h3 id="postgresql">PostgreSQL</h3>
+<div class="code"><pre><code>WITH meses AS (
+  SELECT generate_series(DATE '2026-01-01', DATE '2026-06-01', INTERVAL '1 month')::date AS mes
+), base AS (
+  SELECT c.id, c.nombre, m.mes,
+         COUNT(v.id)    AS unidades,
+         SUM(v.importe) AS ingresos
+  FROM concesionarias c
+  CROSS JOIN meses m
+  LEFT JOIN ventas v ON v.concesionaria_id = c.id AND date_trunc('month', v.fecha) = m.mes
+  GROUP BY c.id, c.nombre, m.mes
+)
+SELECT nombre AS concesionaria,
+  json_build_object('type', 'sparkline', 'version', 1, 'chart', 'line', 'title', 'Unidades',
+    'labels', json_agg(to_char(mes, 'YYYY-MM') ORDER BY mes),
+    'values', json_agg(unidades ORDER BY mes)) AS tendencia_unidades,
+  json_build_object('type', 'sparkline', 'version', 1, 'chart', 'bar', 'title', 'Ingresos',
+    'format', 'currency', 'currency', 'ARS', 'decimals', 0,
+    'labels', json_agg(to_char(mes, 'YYYY-MM') ORDER BY mes),
+    'values', json_agg(ingresos ORDER BY mes)) AS ingresos
+FROM base
+GROUP BY id, nombre
+ORDER BY nombre;</code></pre></div>
+<p><code>json</code> y <code>jsonb</code> se exportan como texto. <code>numeric</code> sale como número JSON (<code>1234.50</code>).</p>
+<h3 id="sqlite">SQLite</h3>
+<p>Necesita SQLite 3.44 o posterior para <code>ORDER BY</code> dentro de <code>json_group_array</code>.</p>
+<div class="code"><pre><code>WITH RECURSIVE meses(mes) AS (
+  SELECT '2026-01-01' UNION ALL SELECT date(mes, '+1 month') FROM meses WHERE mes &lt; '2026-06-01'
+), base AS (
+  SELECT c.id, c.nombre, m.mes, COUNT(v.id) AS unidades, SUM(v.importe) AS ingresos
+  FROM concesionarias c
+  CROSS JOIN meses m
+  LEFT JOIN ventas v ON v.concesionaria_id = c.id AND strftime('%Y-%m-01', v.fecha) = m.mes
+  GROUP BY c.id, c.nombre, m.mes
+)
+SELECT nombre AS concesionaria,
+  json_object('type', 'sparkline', 'version', 1, 'chart', 'line',
+    'labels', json_group_array(substr(mes, 1, 7) ORDER BY mes),
+    'values', json_group_array(unidades ORDER BY mes)) AS tendencia_unidades
+FROM base
+GROUP BY id, nombre
+ORDER BY nombre;</code></pre></div>
+<p>Para booleanos en <code>options</code> usá <code>json('true')</code>: <code>json_object('showLastValue', 1)</code> produce <code>1</code>, que no es un booleano y se ignora.</p>
+<h3 id="mariadb-mysql-no-ejecutado">MariaDB / MySQL (no ejecutado)</h3>
+<p>MariaDB 10.5 o posterior admite <code>ORDER BY</code> dentro de <code>JSON_ARRAYAGG</code>. MySQL 8 no lo admite y no garantiza el orden: armá el array como texto con <code>CONCAT('[', GROUP_CONCAT(COALESCE(unidades, 'null') ORDER BY mes), ']')</code> (subí <code>group_concat_max_len</code> si la serie es larga).</p>
+<div class="code"><pre><code>SELECT c.nombre AS concesionaria,
+  JSON_OBJECT('type', 'sparkline', 'version', 1, 'chart', 'line',
+    'labels', JSON_ARRAYAGG(DATE_FORMAT(m.mes, '%Y-%m') ORDER BY m.mes),
+    'values', JSON_ARRAYAGG(m.unidades ORDER BY m.mes)) AS tendencia_unidades
+FROM concesionarias c
+JOIN (SELECT concesionaria_id, DATE_FORMAT(fecha, '%Y-%m-01') AS mes, COUNT(*) AS unidades
+      FROM ventas GROUP BY concesionaria_id, DATE_FORMAT(fecha, '%Y-%m-01')) m
+  ON m.concesionaria_id = c.id
+GROUP BY c.id, c.nombre;</code></pre></div>
+<h3 id="sql-server-no-ejecutado">SQL Server (no ejecutado)</h3>
+<p>SQL Server no tiene un agregado de arrays JSON con orden; lo más portable (2017 o posterior) es armar <code>values</code> con <code>STRING_AGG ... WITHIN GROUP</code>. <code>resumen_mensual</code> representa las unidades por concesionaria y mes, ya cruzadas con el calendario:</p>
+<div class="code"><pre><code>SELECT c.nombre AS concesionaria,
+  '{"type":"sparkline","version":1,"chart":"line","values":[' +
+  STRING_AGG(COALESCE(CAST(m.unidades AS varchar(30)), 'null'), ',') WITHIN GROUP (ORDER BY m.mes) +
+  ']}' AS tendencia_unidades
+FROM concesionarias c
+JOIN resumen_mensual m ON m.concesionaria_id = c.id
+GROUP BY c.id, c.nombre;</code></pre></div>
+<p>Los números decimales deben salir con punto: convertí con <code>CAST(... AS varchar)</code>, no con <code>FORMAT</code>, que depende del idioma.</p>
+<h3 id="oracle-no-ejecutado">Oracle (no ejecutado)</h3>
+<p>Oracle 19c o posterior: <code>JSON_OBJECT('type' VALUE 'sparkline', 'version' VALUE 1, 'values' VALUE JSON_ARRAYAGG(unidades ORDER BY mes RETURNING CLOB) RETURNING CLOB)</code>. <code>RETURNING CLOB</code> evita el corte en 4000 bytes; revisá que DBeaver exporte el contenido y no el texto <code>[CLOB]</code>.</p>
+<h3 id="trino-presto-no-ejecutado">Trino / Presto (no ejecutado)</h3>
+<p>Conviene exportar texto (<code>varchar</code>) y no el tipo <code>JSON</code>: <code>'{"type":"sparkline","version":1,"values":' || json_format(CAST(array_agg(unidades ORDER BY mes) AS JSON)) || '}'</code>.</p>
+<h3 id="hive-no-ejecutado">Hive (no ejecutado)</h3>
+<p>Hive no tiene constructores JSON nativos. Se puede armar el texto con <code>concat</code> y <code>concat_ws(',', collect_list(CAST(unidades AS STRING)))</code>, pero <code>collect_list</code> no garantiza el orden y omite los <code>NULL</code>: es una limitación para series con huecos.</p>
+<h2 id="limites-y-rendimiento">Límites y rendimiento</h2>
+<div class="tbl"><table><thead><tr><th>Límite</th><th>Valor</th><th>Qué pasa al superarlo</th></tr></thead><tbody><tr><td>Texto de la celda</td><td>32 KB</td><td>se ve como JSON</td></tr><tr><td>Elementos de <code>values</code></td><td>500</td><td>se ve como JSON</td></tr><tr><td>Valor absoluto</td><td>1e15</td><td>se ve como JSON</td></tr><tr><td>Etiquetas / título</td><td>40 / 120 caracteres</td><td>se recortan con <code>…</code></td></tr><tr><td>Celdas dibujadas al abrir</td><td>15 000</td><td>el resto se dibuja al acercarse con el scroll</td></tr><tr><td>Celdas con sparkline por reporte</td><td>50 000</td><td>el resto se ve como JSON</td></tr></tbody></table></div>
+<p>Mediciones orientativas (Chromium sin interfaz en Linux, 24 puntos por celda):</p>
+<div class="tbl"><table><thead><tr><th>Caso</th><th>Resultado</th></tr></thead><tbody><tr><td>Abrir 10 000 filas × 3 columnas de sparklines</td><td>+0,5 s sobre el mismo reporte sin <code>viz.js</code></td></tr><tr><td>Cambiar el modo de una columna con 10 000 filas</td><td>0,15–0,3 s</td></tr><tr><td>Pasar a JSON (crudo) o volver</td><td>hasta ~0,3 s</td></tr></tbody></table></div>
+<p>Al cambiar el modo, las filas cercanas a la vista se redibujan enseguida y las demás cuando se acercan con el scroll. En equipos más lentos los tiempos son mayores; con decenas de miles de filas, filtrar en la consulta sigue siendo lo más rápido.</p>
+<h2 id="accesibilidad-y-contraste">Accesibilidad y contraste</h2>
+<ul><li>El trazo por defecto (<code>--chart-1</code>) tiene un contraste de al menos 3:1 contra el fondo de la tabla en las seis paletas, en tema claro y oscuro (mínimo 3,28:1, paleta Turquesa en claro).</li><li><strong>Limitación conocida:</strong> en tema claro, los colores 2 y 6 de la paleta (<code>--chart-s2</code>, <code>--chart-s6</code>) quedan en ≈ 2,97:1 y 2,98:1, apenas por debajo de 3:1. Son colores globales del tema (también los usan los gráficos), así que no se cambiaron en esta versión. Si necesitás más contraste, elegí otro color en el menú o usá el tema oscuro (todos ≥ 5,6:1).</li><li>Menú usable con teclado: Tab, Enter/Espacio y Esc; el foco se mantiene en el control después de cada cambio.</li></ul>
+<h2 id="seguridad">Seguridad</h2>
+<ul><li>El JSON se trata como dato no confiable: se lee con <code>JSON.parse</code> (nunca <code>eval</code>) y se copian solo las propiedades conocidas.</li><li>El dibujo se arma solo con números y clases fijas: ningún texto del JSON entra al SVG. Etiquetas y títulos se muestran como texto (<code>textContent</code>) en el tooltip y en el resumen.</li><li>No hay URLs, imágenes ni recursos externos; los colores son solo de la paleta.</li><li>El limpiador de HTML del generador no cambió y sigue siendo la primera barrera.</li></ul>
+<h2 id="compatibilidad">Compatibilidad</h2>
+<ul><li>Los reportes generados antes no cambian (llevan su propio JavaScript).</li><li>Una instalación sin <code>viz.js</code> muestra las celdas como JSON, como antes.</li><li>Las preferencias guardadas siguen valiendo. Un reporte de una versión anterior ignora la preferencia de visualización (y puede descartarla al guardar su vista).</li><li>Demo del repositorio: <code>docs/demo/sparklines_demo.html</code> es una exportación ficticia con el formato de DBeaver (resultado de la consulta PostgreSQL de esta guía, más una fila con un JSON común). Para verla:</li></ul>
+<div class="code"><pre><code>python3 formatear_html_dbeaver_v7.py docs/demo/sparklines_demo.html --assets inline --open</code></pre></div>
+<h2 id="problemas-frecuentes">Problemas frecuentes</h2>
+<div class="tbl"><table><thead><tr><th>Síntoma</th><th>Causa probable</th></tr></thead><tbody><tr><td>Se ve el JSON con <code>{ }</code> en lugar del gráfico</td><td>falta <code>type</code> o <code>version</code>, <code>chart</code> no es <code>line</code>/<code>area</code>/<code>bar</code>, algún valor es texto (<code>"12"</code>), hay más de 500 valores o la celda supera 32 KB</td></tr><tr><td>Las etiquetas no aparecen</td><td><code>labels</code> no tiene el mismo largo que <code>values</code></td></tr><tr><td>Un mes falta en la línea</td><td>la consulta no devolvió ese mes: usá un calendario con <code>LEFT JOIN</code></td></tr><tr><td>El tooltip no muestra la moneda</td><td><code>currency</code> no es un código de 3 letras en mayúsculas: se muestra como número</td></tr><tr><td>Oracle muestra <code>[CLOB]</code> o el JSON cortado</td><td>usá <code>RETURNING CLOB</code> y revisá en DBeaver la longitud máxima de texto/LOB que se lee del resultado (a verificar según la versión de DBeaver)</td></tr><tr><td>La columna no ofrece "Visualización de celda…"</td><td>alguna celda de la columna no es JSON válido: la columna no se detecta como JSON</td></tr></tbody></table></div>
+<footer>Generado desde <code>docs/INLINE_VISUALIZATIONS.md</code>. Guía incluida en el paquete de DBeaver Export; no requiere internet.</footer>
+</main>
+</div>
+<script>
+(function () {
+  function copiar(texto, boton) {
+    function ok() { boton.textContent = "Copiado"; setTimeout(function () { boton.textContent = "Copiar"; }, 1400); }
+    function viejo() {
+      var t = document.createElement("textarea"); t.value = texto; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, viejo);
+    else viejo();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".code"), function (bloque) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copiar";
+    b.setAttribute("aria-label", "Copiar al portapapeles");
+    b.addEventListener("click", function () { copiar(bloque.querySelector("code").textContent, b); });
+    bloque.appendChild(b);
+  });
+  var links = document.querySelectorAll("nav a"), mapa = {};
+  Array.prototype.forEach.call(links, function (a) { mapa[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || !mapa[e.target.id]) return;
+        Array.prototype.forEach.call(links, function (a) { a.classList.remove("on"); });
+        mapa[e.target.id].classList.add("on");
+      });
+    }, { rootMargin: "0px 0px -70% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main h2[id]"), function (h) { obs.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>
