@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "progreso, KPI y badge en celdas"
+      ],
+      "commit": "58a531db983ca6017fe4d3ff849f352a1f137f10",
+      "date": "2026-12-14",
+      "files": {
+        "DBeaver_Export_v26.28.0_Windows_Linux.zip": {
+          "sha256": "61887b03e3cf91eb655fb7596b03e10d32f6145c72229173bb7b094a63c95de8",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.0/DBeaver_Export_v26.28.0_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.28.0_Windows_Linux.zip.asc": {
+          "sha256": "5ac8463fba5c261d08220f6a2d428543517dbab3943cd634212920408ced16ef",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.0/DBeaver_Export_v26.28.0_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "482ed3d2c56ad97c1678132708ebfcd1b8caad55f21fe84bbe884dfda7a71ca6",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.0/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "991b5c770f3c91c24400b6421a1dad0a82bf10bf6bfbc85884474cf8e342fce1",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.0/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.0/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.28.0",
+      "version": "26.28.0",
+      "zip": {
+        "name": "DBeaver_Export_v26.28.0_Windows_Linux.zip",
+        "sha256": "61887b03e3cf91eb655fb7596b03e10d32f6145c72229173bb7b094a63c95de8",
+        "size": 412639
+      }
+    },
+    {
+      "changes": [
         "aceptar el manifiesto firmado en la verificacion del ZIP publico"
       ],
       "commit": "71ff3fc04ac810781a4f8ab048c6c161038d1de9",
