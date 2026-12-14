@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "aceptar el manifiesto firmado en la verificacion del ZIP publico"
+      ],
+      "commit": "71ff3fc04ac810781a4f8ab048c6c161038d1de9",
+      "date": "2026-12-14",
+      "files": {
+        "DBeaver_Export_v26.27.1_Windows_Linux.zip": {
+          "sha256": "c73f5676043f841d41243dc696b2aa4f1d15b07c75be13d42ee6fd6ad1f7de02",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/DBeaver_Export_v26.27.1_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.27.1_Windows_Linux.zip.asc": {
+          "sha256": "01043c11db8e283bc471023c0746ad791fc2022b3101d6bb395645e38325aa03",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/DBeaver_Export_v26.27.1_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "21a8d29136bb69bd67647e30c21f424d5f029372a8cf6a2e3a77b885773eba5b",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "3e3e0b5c96ec5085f8ce9008b4f1396d4ef741c64a1684dda4e859d972058686",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.27.1",
+      "version": "26.27.1",
+      "zip": {
+        "name": "DBeaver_Export_v26.27.1_Windows_Linux.zip",
+        "sha256": "c73f5676043f841d41243dc696b2aa4f1d15b07c75be13d42ee6fd6ad1f7de02",
+        "size": 402773
+      }
+    },
+    {
+      "changes": [
         "**viz:** dibujar sparklines en celdas JSON",
         "**viz:** integrar sparklines con orden, copia, PNG, transpuesta y detalle",
         "**viz:** núcleo de visualizaciones en celda (sparkline v1)",

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>DBeaver Export · Descargas</title>
-<meta name="description" content="DBeaver Export 26.23.0: reportes HTML interactivos a partir de exportaciones de DBeaver. Descarga firmada con PGP para Windows y Linux.">
+<meta name="description" content="DBeaver Export 26.27.1: reportes HTML interactivos a partir de exportaciones de DBeaver. Descarga firmada con PGP para Windows y Linux.">
 <style>
   :root {
     --bg: #F6F7F9; --surface: #FFFFFF; --text: #1F2430; --muted: #5B6476; --line: #DDE2EA;
@@ -94,16 +94,16 @@
     <h2 id="t-descarga">Descarga</h2>
     <div class="hero">
       <div>
-        <div class="version">Versión actual <b>26.23.0</b> · 2026-12-13</div>
-        <p class="muted">DBeaver_Export_v26.23.0_Windows_Linux.zip · 373.269 bytes · Windows y Linux en un solo ZIP</p>
+        <div class="version">Versión actual <b>26.27.1</b> · 2026-12-14</div>
+        <p class="muted">DBeaver_Export_v26.27.1_Windows_Linux.zip · 402.773 bytes · Windows y Linux en un solo ZIP</p>
       </div>
-      <a class="btn" href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/DBeaver_Export_v26.23.0_Windows_Linux.zip" download>⬇ Descargar para Windows / Linux</a>
+      <a class="btn" href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/DBeaver_Export_v26.27.1_Windows_Linux.zip" download>⬇ Descargar para Windows / Linux</a>
     </div>
-    <p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/SHA256SUMS.txt">SHA256SUMS.txt</a> <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/DBeaver_Export_v26.23.0_Windows_Linux.zip.asc">Firma del ZIP (.asc)</a>
-      <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/SHA256SUMS.txt.asc">Firma de SHA256SUMS.txt (.asc)</a> <a href="signing-key.asc">Clave pública PGP</a>
+    <p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/SHA256SUMS.txt">SHA256SUMS.txt</a> <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/DBeaver_Export_v26.27.1_Windows_Linux.zip.asc">Firma del ZIP (.asc)</a>
+      <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/SHA256SUMS.txt.asc">Firma de SHA256SUMS.txt (.asc)</a> <a href="signing-key.asc">Clave pública PGP</a>
       <a href="https://github.com/monosabio/dbeaver-export-downloads/releases">Todas las versiones en GitHub</a></p>
     <h3>SHA-256 del ZIP</h3>
-    <code class="hash">3609a90452b22a00f862275b07c8d8e327eab43caafd2f4924cb579c7effec97</code>
+    <code class="hash">c73f5676043f841d41243dc696b2aa4f1d15b07c75be13d42ee6fd6ad1f7de02</code>
   </section>
 
   <section class="card" id="verificar" aria-labelledby="t-verificar">
@@ -114,10 +114,10 @@
     <div class="grid2">
       <div>
         <h3>Windows (PowerShell y Gpg4win)</h3>
-<pre><code>(Get-FileHash .\DBeaver_Export_v26.23.0_Windows_Linux.zip -Algorithm SHA256).Hash.ToLower()
+<pre><code>(Get-FileHash .\DBeaver_Export_v26.27.1_Windows_Linux.zip -Algorithm SHA256).Hash.ToLower()
 gpg --import .\signing-key.asc
 gpg --fingerprint BBA987AAB8D738A0548DB03A88A1DE796ADEF15A
-gpg --verify .\DBeaver_Export_v26.23.0_Windows_Linux.zip.asc .\DBeaver_Export_v26.23.0_Windows_Linux.zip
+gpg --verify .\DBeaver_Export_v26.27.1_Windows_Linux.zip.asc .\DBeaver_Export_v26.27.1_Windows_Linux.zip
 gpg --verify .\SHA256SUMS.txt.asc .\SHA256SUMS.txt</code></pre>
       </div>
       <div>
@@ -125,7 +125,7 @@ gpg --verify .\SHA256SUMS.txt.asc .\SHA256SUMS.txt</code></pre>
 <pre><code>sha256sum -c SHA256SUMS.txt
 gpg --import signing-key.asc
 gpg --fingerprint BBA987AAB8D738A0548DB03A88A1DE796ADEF15A
-gpg --verify DBeaver_Export_v26.23.0_Windows_Linux.zip.asc DBeaver_Export_v26.23.0_Windows_Linux.zip
+gpg --verify DBeaver_Export_v26.27.1_Windows_Linux.zip.asc DBeaver_Export_v26.27.1_Windows_Linux.zip
 gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</code></pre>
       </div>
     </div>
@@ -190,6 +190,7 @@ gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</code></pre>
 
   <section class="card" id="historial" aria-labelledby="t-hist">
     <h2 id="t-hist">Historial de versiones</h2>
+<article class="ver"><header><h3>26.27.1</h3><span class="muted">2026-12-14</span></header><ul><li>aceptar el manifiesto firmado en la verificacion del ZIP publico</li></ul><p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/DBeaver_Export_v26.27.1_Windows_Linux.zip">ZIP</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/DBeaver_Export_v26.27.1_Windows_Linux.zip.asc">ZIP.asc</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.27.1/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a></p><code class="hash">c73f5676043f841d41243dc696b2aa4f1d15b07c75be13d42ee6fd6ad1f7de02</code></article>
 <article class="ver"><header><h3>26.23.0</h3><span class="muted">2026-12-13</span></header><ul><li>**viz:** dibujar sparklines en celdas JSON</li><li>**viz:** integrar sparklines con orden, copia, PNG, transpuesta y detalle</li><li>**viz:** núcleo de visualizaciones en celda (sparkline v1)</li><li>**viz:** personalizar sparklines por columna</li></ul><p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/DBeaver_Export_v26.23.0_Windows_Linux.zip">ZIP</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/DBeaver_Export_v26.23.0_Windows_Linux.zip.asc">ZIP.asc</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.23.0/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a></p><code class="hash">3609a90452b22a00f862275b07c8d8e327eab43caafd2f4924cb579c7effec97</code></article>
 <article class="ver"><header><h3>26.22.0</h3><span class="muted">2026-12-11</span></header><ul><li>vista transpuesta para comparar filas lado a lado (Alt+X)</li></ul><p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/DBeaver_Export_v26.22.0_Windows_Linux.zip">ZIP</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/DBeaver_Export_v26.22.0_Windows_Linux.zip.asc">ZIP.asc</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.22.0/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a></p><code class="hash">05a8e1c0f299c5e17fe9af51caa50e84e4ef48e889301f4b6bd4eed2e50b6979</code></article>
 <article class="ver"><header><h3>26.21.1</h3><span class="muted">2026-11-21</span></header><ul><li>enlaces de ayuda y del pie apuntan al sitio público de descargas</li></ul><p class="files"><a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip">ZIP</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/DBeaver_Export_v26.21.1_Windows_Linux.zip.asc">ZIP.asc</a> · <a href="https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.21.1/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a></p><code class="hash">6d9a4a0a4fdf34f2306406c61c921e49e849a7e63d8decfcaeb00c80530f36e6</code></article>
