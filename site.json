@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "porcentaje del progreso por columna diferido con muchas filas"
+      ],
+      "commit": "5888b5cd916f7fd0a27ec67b384ed907c308fec9",
+      "date": "2026-12-14",
+      "files": {
+        "DBeaver_Export_v26.28.1_Windows_Linux.zip": {
+          "sha256": "67af9550c93a9507ed5e82cc58e6b5ab1dbb3315e8a7ddbb5839a83ad34eb94b",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.1/DBeaver_Export_v26.28.1_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.28.1_Windows_Linux.zip.asc": {
+          "sha256": "9ae193453ce241a06c5c759e4bba5ff0ef4b3b8f3ed8b59e5f2c83a519d88bf1",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.1/DBeaver_Export_v26.28.1_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "445251748a166b23d5c01cb0cce18508bde1859c4a9cdca2274427f8a7277845",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.1/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "1246e329f3c63b2e897dec6682e8daea78783d94de5a9b0cdfe4a5caffe9d4c9",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.1/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.28.1/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.28.1",
+      "version": "26.28.1",
+      "zip": {
+        "name": "DBeaver_Export_v26.28.1_Windows_Linux.zip",
+        "sha256": "67af9550c93a9507ed5e82cc58e6b5ab1dbb3315e8a7ddbb5839a83ad34eb94b",
+        "size": 413360
+      }
+    },
+    {
+      "changes": [
         "progreso, KPI y badge en celdas"
       ],
       "commit": "58a531db983ca6017fe4d3ff849f352a1f137f10",
