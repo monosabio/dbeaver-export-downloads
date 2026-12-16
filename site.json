@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "escalas de color e iconos por columna"
+      ],
+      "commit": "4d9f4199c3d02633d32a229f3957ca56c9c53105",
+      "date": "2026-12-16",
+      "files": {
+        "DBeaver_Export_v26.30.0_Windows_Linux.zip": {
+          "sha256": "fda29bf79cea68912e87e559820787edcb566343e5ce907997d263db72c401f2",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.30.0/DBeaver_Export_v26.30.0_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.30.0_Windows_Linux.zip.asc": {
+          "sha256": "e9b860d163edf304ea8bb743d5afe9dcc5b18fdd5e0e222278d5b8b31a3cd8e2",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.30.0/DBeaver_Export_v26.30.0_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "c67e18392d4ae272ef38042774059defee5614bfcd538e55141c41152c0a6585",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.30.0/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "7cc97b5584d7b4fee32782dd8ab23f30119e4869aa9c37d32343974c45a612f4",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.30.0/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.30.0/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.30.0",
+      "version": "26.30.0",
+      "zip": {
+        "name": "DBeaver_Export_v26.30.0_Windows_Linux.zip",
+        "sha256": "fda29bf79cea68912e87e559820787edcb566343e5ce907997d263db72c401f2",
+        "size": 430979
+      }
+    },
+    {
+      "changes": [
         "celdas bullet y donut"
       ],
       "commit": "d1156c7d5f9b13a6481939f7dcc6d141cc3ee1bf",
