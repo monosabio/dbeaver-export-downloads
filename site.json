@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "celdas bullet y donut"
+      ],
+      "commit": "d1156c7d5f9b13a6481939f7dcc6d141cc3ee1bf",
+      "date": "2026-12-16",
+      "files": {
+        "DBeaver_Export_v26.29.0_Windows_Linux.zip": {
+          "sha256": "77b81f3fce3c17686a738129c1de1ddedf8ed9bd327bbb6b3249d7c93cc7062a",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.29.0/DBeaver_Export_v26.29.0_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.29.0_Windows_Linux.zip.asc": {
+          "sha256": "50de946f6bf61b67425aa097b48933b98241af853a755c5cc9e39cd0129fb0bf",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.29.0/DBeaver_Export_v26.29.0_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "326702f4d6309156b598728d62d1e2e31cddfec4d5ed18a85bbbb85e958c2ff4",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.29.0/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "9d03716a0df48c335977e0726e79a908947f502ae7dfab89488c055d44477f36",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.29.0/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.29.0/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.29.0",
+      "version": "26.29.0",
+      "zip": {
+        "name": "DBeaver_Export_v26.29.0_Windows_Linux.zip",
+        "sha256": "77b81f3fce3c17686a738129c1de1ddedf8ed9bd327bbb6b3249d7c93cc7062a",
+        "size": 417552
+      }
+    },
+    {
+      "changes": [
         "porcentaje del progreso por columna diferido con muchas filas"
       ],
       "commit": "5888b5cd916f7fd0a27ec67b384ed907c308fec9",
