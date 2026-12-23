@@ -6,6 +6,43 @@
   "versions": [
     {
       "changes": [
+        "tooltips enriquecidos en donut y bullet"
+      ],
+      "commit": "46b4f6a749edb07bec7316a2870ef830b7563c5c",
+      "date": "2026-12-23",
+      "files": {
+        "DBeaver_Export_v26.31.0_Windows_Linux.zip": {
+          "sha256": "dc9c51dd141216e18c5a8d687b16d559ecf3d37f063f1e28b6f9c3407d9a67e7",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.31.0/DBeaver_Export_v26.31.0_Windows_Linux.zip"
+        },
+        "DBeaver_Export_v26.31.0_Windows_Linux.zip.asc": {
+          "sha256": "eb23cad1d3cdc8d5d5cb94b511e647459bb846761c2c3e724aadea89d97238fd",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.31.0/DBeaver_Export_v26.31.0_Windows_Linux.zip.asc"
+        },
+        "SHA256SUMS.txt": {
+          "sha256": "0e7ed71bfde74b348d164b5d7546e51d7b9c52937858fb40ab9aec69ac6d6590",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.31.0/SHA256SUMS.txt"
+        },
+        "SHA256SUMS.txt.asc": {
+          "sha256": "6934bdc721e674041e1197b85770f582722c387925dbf50e23339f2714f4bdd9",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.31.0/SHA256SUMS.txt.asc"
+        },
+        "signing-key.asc": {
+          "sha256": "9600ff8b34e54142041c647642d48f9591661ed8852e015f7a70f088fb8cbb1c",
+          "url": "https://github.com/monosabio/dbeaver-export-downloads/releases/download/v26.31.0/signing-key.asc"
+        }
+      },
+      "key": "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A",
+      "tag": "v26.31.0",
+      "version": "26.31.0",
+      "zip": {
+        "name": "DBeaver_Export_v26.31.0_Windows_Linux.zip",
+        "sha256": "dc9c51dd141216e18c5a8d687b16d559ecf3d37f063f1e28b6f9c3407d9a67e7",
+        "size": 439164
+      }
+    },
+    {
+      "changes": [
         "escalas de color e iconos por columna"
       ],
       "commit": "4d9f4199c3d02633d32a229f3957ca56c9c53105",
